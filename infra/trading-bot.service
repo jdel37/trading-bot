@@ -1,0 +1,15 @@
+[Unit]
+Description=Trading Bot (Docker)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Restart=always
+RestartSec=10
+WorkingDirectory=/root/trading-bot
+ExecStart=/usr/bin/docker-compose -f /root/trading-bot/infra/docker-compose.yml up
+ExecStop=/usr/bin/docker-compose -f /root/trading-bot/infra/docker-compose.yml down
+User=root
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,24 @@
+# bot/config.yaml
+env: production   # production or development
+paper_mode: true  # true = simulate (no real orders). Set false only when 100% ready.
+exchange: binance
+api_key: ''
+api_secret: ''
+symbols:
+  - BTC/USDT
+  - ETH/USDT
+timeframe: 1h
+model_path: /app/model/model.pkl
+scaler_path: /app/model/scaler.pkl
+
+# Risk and sizing
+risk_per_trade: 0.01      # 1% of equity
+stop_loss_pct: 0.03       # 3%
+take_profit_pct: 0.06     # 6%
+prob_threshold: 0.65      # model probability threshold to enter
+min_quote_balance: 20.0   # min balance (USDT) to attempt a trade
+
+# Polling and infra
+poll_interval: 60         # seconds
+state_file: /app/state/state_ml.json
+log_file: /app/logs/bot_ml.log

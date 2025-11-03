@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  bot:
+    build: .
+    container_name: trading-bot
+    restart: always
+    volumes:
+      - ./logs:/app/logs
+      - ./state:/app/state
+      - ./model:/app/model
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+    network_mode: "bridge"
